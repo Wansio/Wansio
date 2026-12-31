@@ -28,7 +28,8 @@
     "items": [
       {"icon": "brand:wildland", "url": "https://wildland.su"},
       {"icon": "brand:discord", "url": "https://discord.com/users/526446410304978951"},
-      {"icon": "brand:steam", "url": "https://steamcommunity.com/id/wansio/"}
+      {"icon": "brand:steam", "url": "https://steamcommunity.com/id/wansio/"},
+      {"icon": "brand:telegram", "url": "https://t.me/wans_off"}
     ],
     "variant": "chip", "fill": "tonal", "card": true, "shape": "soft"
   },
