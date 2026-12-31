@@ -14,13 +14,21 @@ for (const theme of ['dark', 'light']) {
   const svg = readFileSync(source(theme), 'utf8');
   const frame = 'width="840" height="300" viewBox="0 0 840 300"';
   const color = svg.match(/<rect x="[\d.]+" y="177"[^>]*fill="(#[a-f0-9]+)"/i)?.[1];
-  if (!color || !svg.includes(frame)) throw Error('Unexpected header format');
+  const end = svg.match(/<animate attributeName="opacity"[^>]*begin="([\d.]+)s"/i)?.[1];
+  if (!color || !end || !svg.includes(frame)) throw Error('Unexpected header format');
+  const reveal = index => `<set attributeName="opacity" to="0" begin="0s" dur="${(+end + index * 0.05).toFixed(2)}s"/>`;
   for (const part of parts) {
     const {x, width} = part;
     let crop = svg.replace(frame, `width="${width}" height="300" viewBox="${x} 0 ${width} 300"`);
     if (x) crop = crop.replace(/<image\b[^>]*\/>/g, '');
-    const label = x === 0 ? '<text x="549" y="194" text-anchor="middle" font-size="19">&#8211;</text>'
-      : x === 560 ? '<text x="564" y="194" font-size="19" font-weight="600" text-decoration="underline">@TheDreamty</text>' : '';
+    let label = '';
+    if (x === 0) {
+      label = `<text x="549" y="194" text-anchor="middle" font-size="19">${reveal(1)}&#8211;</text>`;
+    } else if (x === 560) {
+      const letters = Array.from(part.alt, (char, i) =>
+        `<tspan text-decoration="underline">${reveal(i + 2)}${char}</tspan>`).join('');
+      label = `<text x="564" y="194" font-size="19" font-weight="600">${letters}</text>`;
+    }
     crop = crop.replace('</svg>', `<g fill="${color}">${label}</g></svg>`);
     const hash = createHash('sha256').update(crop).digest('hex').slice(0,16);
     part[theme] = `assets/header-${x}-${theme}-${hash}.svg`;
