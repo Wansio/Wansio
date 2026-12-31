@@ -14,4 +14,25 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - uses: metawka/expressive-profile@f852b8a36dc83923d374b2bcba03652338000049 # v1
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: metawka/expressive-profile
+          ref: f852b8a36dc83923d374b2bcba03652338000049
+          path: renderer
+          sparse-checkout: action
+          persist-credentials: false
+      - name: Render profile
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node renderer/action/render.mjs
+      - name: Publish profile without footer
+        run: |
+          sed -i '/Made with Expressive Profile/d' README.md
+          rm -f assets/credit-{light,dark}.svg
+          git add -A assets README.md .profile
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Update profile'
+            git push
+          fi

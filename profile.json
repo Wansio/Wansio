@@ -1,7 +1,7 @@
 {
   "version": 1,
   "login": "Wansio",
-  "seed": "#FF005C",
+  "seed": "#FFAD00",
   "seedFromAvatar": false,
   "scheme": "fidelity",
   "motion": true,
@@ -25,7 +25,11 @@
   },
   "streak": {"title": "Streak", "current": "Current streak", "longest": "Longest this year", "days": "days"},
   "socials": {
-    "items": [{"icon": "arrow_outward", "url": "https://wildland.su"}],
+    "items": [
+      {"icon": "brand:wildland", "url": "https://wildland.su"},
+      {"icon": "brand:discord", "url": "https://discord.com/users/526446410304978951"},
+      {"icon": "brand:steam", "url": "https://steamcommunity.com/id/wansio/"}
+    ],
     "variant": "chip", "fill": "tonal", "card": true, "shape": "soft"
   },
   "buttons": {"items": [{"icon": "book_2", "label": "All repositories", "url": "https://github.com/Wansio?tab=repositories", "style": "filled"}]}
