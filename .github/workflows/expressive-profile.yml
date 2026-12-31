@@ -28,6 +28,14 @@ jobs:
       - name: Publish profile without footer
         run: |
           sed -i '/Made with Expressive Profile/d' README.md
+          # Keep cached button images in sync with their widths and links.
+          shopt -s nullglob
+          for image in assets/social-*-{light,dark}.svg; do
+            hash=$(sha256sum "$image" | cut -c1-16)
+            versioned="${image%.svg}-$hash.svg"
+            mv "$image" "$versioned"
+            sed -i "s|$image|$versioned|g" README.md
+          done
           rm -f assets/credit-{light,dark}.svg
           git add -A assets README.md .profile
           if ! git diff --cached --quiet; then
