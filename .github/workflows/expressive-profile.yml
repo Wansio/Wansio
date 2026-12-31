@@ -4,7 +4,7 @@ on:
     - cron: '17 * * * *'
   workflow_dispatch:
   push:
-    paths: [profile.json, .profile/icons.json, .github/quote.mjs, .github/workflows/expressive-profile.yml]
+    paths: [profile.json, .profile/icons.json, .github/workflows/expressive-profile.yml]
 permissions:
   contents: write
 concurrency: profile
@@ -28,10 +28,9 @@ jobs:
       - name: Publish profile without footer
         run: |
           sed -i '/Made with Expressive Profile/d' README.md
-          node .github/quote.mjs
-          # Keep cached button images in sync with their widths and links.
+          # Refresh cached images when the header or buttons change.
           shopt -s nullglob
-          for image in assets/social-*-{light,dark}.svg; do
+          for image in assets/{hero,social-*}-{light,dark}.svg; do
             hash=$(sha256sum "$image" | cut -c1-16)
             versioned="${image%.svg}-$hash.svg"
             mv "$image" "$versioned"
