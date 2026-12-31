@@ -8,7 +8,7 @@
   "iconFill": true,
   "order": ["hero", "socials", "projects", "stats", "wave", "buttons", "about", "stack", "streak"],
   "hidden": ["about", "stack", "streak"],
-  "hero": {"greeting": "", "name": "Wans", "subtitle": "idea -> prompt -> commit", "typing": true, "avatarShape": "sunny", "chips": []},
+  "hero": {"greeting": "", "name": "Wans", "subtitle": "«idea -> prompt -> commit»", "typing": true, "avatarShape": "sunny", "chips": []},
   "about": {"title": "About me", "items": []},
   "stack": {"title": "Tech stack", "groups": []},
   "projects": {"source": "pinned", "repos": [], "overrides": {}, "empty": "No description yet.", "fork": "Fork"},

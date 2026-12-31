@@ -4,7 +4,7 @@ on:
     - cron: '17 * * * *'
   workflow_dispatch:
   push:
-    paths: [profile.json, .profile/icons.json, .github/workflows/expressive-profile.yml]
+    paths: [profile.json, .profile/icons.json, .github/quote.mjs, .github/workflows/expressive-profile.yml]
 permissions:
   contents: write
 concurrency: profile
@@ -28,9 +28,7 @@ jobs:
       - name: Publish profile without footer
         run: |
           sed -i '/Made with Expressive Profile/d' README.md
-          if ! grep -Fq 'href="https://github.com/thedreamty"' README.md; then
-            sed -i '/hero-light\.svg/a <br><sub>Цитата: <a href="https://github.com/thedreamty">@TheDreamty</a></sub>' README.md
-          fi
+          node .github/quote.mjs
           # Keep cached button images in sync with their widths and links.
           shopt -s nullglob
           for image in assets/social-*-{light,dark}.svg; do
